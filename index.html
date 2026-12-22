@@ -374,6 +374,17 @@
       }
 
       const isAvailable = v.status === 'available';
+            const isGamePending = v.gameUrl === "Dispo le 26 décembre";
+      const gameButtonHtml = isGamePending
+        ? `<button type="button" disabled class="flex-1 bg-slate-200 text-slate-600 font-semibold py-3.5 px-6 rounded-xl text-center cursor-not-allowed flex items-center justify-center gap-2">
+             <i data-lucide="clock" class="w-5 h-5"></i>
+             ${v.gameUrl}
+           </button>`
+        : `<a href="${v.gameUrl}" target="_blank" rel="noopener" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 px-6 rounded-xl text-center transition flex items-center justify-center gap-2">
+             <i data-lucide="external-link" class="w-5 h-5"></i>
+             Accéder au site du jeu
+           </a>`;
+
       const badge = isAvailable
         ? `<span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-sm font-semibold px-3 py-1 rounded-full"><span class="w-2 h-2 bg-emerald-500 rounded-full"></span>Disponible immédiatement</span>`
         : `<span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 border border-amber-200 text-sm font-semibold px-3 py-1 rounded-full"><span class="w-2 h-2 bg-amber-500 rounded-full"></span>Bientôt disponible</span>`;
@@ -416,10 +427,7 @@
             </div>
 
             <div class="flex flex-col sm:flex-row gap-4">
-              <a href="${v.gameUrl}" target="_blank" rel="noopener" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 px-6 rounded-xl text-center transition flex items-center justify-center gap-2">
-                <i data-lucide="external-link" class="w-5 h-5"></i>
-                Accéder au site du jeu
-              </a>
+              ${gameButtonHtml}
               <a href="${v.stripeUrl}" target="_blank" rel="noopener" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3.5 px-6 rounded-xl text-center transition flex items-center justify-center gap-2">
                 <i data-lucide="ticket" class="w-5 h-5"></i>
                 ${isAvailable ? 'Acheter l\'accès' : 'Réserver / Bon cadeau'} (${v.price})
