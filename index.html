@@ -102,7 +102,7 @@
         price: "9,99 €",
         duration: "30 à 45 min",
         summary: "Partez sur les traces de l'histoire locale au cœur du village et relevez une série d'énigmes en autonomie totale.",
-        description: "Un parcours ludique pensé pour les familles, amis et visiteurs. Munis de votre simple smartphone, explorez les ruelles, le patrimoine et les points de vue emblématiques de Saint-Paul-en-Jarez.",
+        description: "Un parcours ludique pensé pour les familles, amis et visiteurs. Munis de votre simple smartphone, explorez les ruelles, le patrimoine et les lieux emblématiques de Saint-Paul-en-Jarez.",
         gameUrl: "https://saintpaul-escapegame.vercel.app",
         stripeUrl: "https://buy.stripe.com/7sY00k4t37ZH1QH7xbbbG0g"
       },
@@ -302,7 +302,7 @@
     // =========================================================================
     function renderVillages() {
       updateActiveNav('nav-villages');
-      const filtered = villagesData.filter(v => currentFilter === 'all' || v.status === currentFilter);
+      const filtered = villagesData;
 
       const btnClass = (active) => active
         ? "bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
@@ -351,12 +351,6 @@
           <div class="text-center mb-10">
             <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">Nos Escape Games par village</h1>
             <p class="text-slate-600 max-w-xl mx-auto">Choisissez une commune pour consulter la fiche complète du parcours et accéder au jeu.</p>
-          </div>
-
-          <div class="flex flex-wrap justify-center gap-3 mb-10">
-            <button onclick="setFilter('all')" class="${btnClass(currentFilter === 'all')}">Tous (${villagesData.length})</button>
-            <button onclick="setFilter('available')" class="${btnClass(currentFilter === 'available')}">Disponibles</button>
-            <button onclick="setFilter('soon')" class="${btnClass(currentFilter === 'soon')}">Bientôt disponibles</button>
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
