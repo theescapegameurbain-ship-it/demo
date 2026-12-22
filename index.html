@@ -101,7 +101,7 @@
         image: "etape1.jpg", // Nom du fichier image à côté de index.html
         price: "9,99 €",
         duration: "30 à 45 min",
-        summary: "Partez sur les traces de l'histoire locale au cœur du village et relevez une série d'énigmes en autonomie totale.",
+        summary: "Partez sur les traces de l'histoire locale au cœur du village.",
         description: "Un parcours ludique pensé pour les familles, amis et visiteurs. Munis de votre simple smartphone, explorez les ruelles, le patrimoine et les lieux emblématiques de Saint-Paul-en-Jarez.",
         gameUrl: "https://saintpaul-escapegame.vercel.app",
         stripeUrl: "https://buy.stripe.com/7sY00k4t37ZH1QH7xbbbG0g"
@@ -166,7 +166,7 @@
         image: "gier.jpg",
         price: "9,99 €",
         duration: "30 à 45 min",
-        summary: "Venez vous amuser dans le centre ville de Rive de Gier",
+        summary: "Venez vous amuser dans le centre ville de Rive de Gier.",
         description: "Découvrez ou redécouvrez le centre de Rive de Gier au travers d'un amusant Escape Game.",
         gameUrl: "Dispo le 26 décembre",
         stripeUrl: "https://buy.stripe.com/fZu4gA4t37ZH66X8BfbbG0l"
@@ -339,6 +339,11 @@
                 <span class="flex items-center gap-1 font-semibold text-slate-800">${v.price}</span>
               </div>
             </div>
+                          <div class="mb-4 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-800 font-medium flex items-center gap-2">
+                <i data-lucide="gift" class="w-4 h-4 text-rose-600 shrink-0"></i>
+                <span>Réservez dès maintenant votre escape game pour bénéficier de la promo de Noël de -50 %.</span>
+              </div>
+
             <a href="#village/${v.slug}" class="w-full text-center bg-slate-900 hover:bg-indigo-600 text-white font-semibold py-2.5 rounded-xl transition text-sm">
               Découvrir le parcours
             </a>
@@ -350,7 +355,7 @@
         <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
           <div class="text-center mb-10">
             <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">Nos Escape Games par village</h1>
-            <p class="text-slate-600 max-w-xl mx-auto">Choisissez une commune pour consulter la fiche complète du parcours et accéder au jeu.</p>
+            <p class="text-slate-600 max-w-xl mx-auto">Choisissez votre commune pour acheter votre accès et faire votre Escape Game Urbain quand vous le souhaitez.</p>
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -386,7 +391,7 @@
            </a>`;
 
       const badge = isAvailable
-        ? `<span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-sm font-semibold px-3 py-1 rounded-full"><span class="w-2 h-2 bg-emerald-500 rounded-full"></span>Disponible immédiatement</span>`
+        ? `<span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-sm font-semibold px-3 py-1 rounded-full"><span class="w-2 h-2 bg-emerald-500 rounded-full"></span>Disponible</span>`
         : `<span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 border border-amber-200 text-sm font-semibold px-3 py-1 rounded-full"><span class="w-2 h-2 bg-amber-500 rounded-full"></span>Bientôt disponible</span>`;
 
       document.getElementById('app').innerHTML = `
@@ -425,6 +430,10 @@
                 <div class="font-bold text-indigo-600">${v.price}</div>
               </div>
             </div>
+            <div class="mb-6 rounded-2xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-900 font-medium flex items-center gap-3">
+              <i data-lucide="gift" class="w-5 h-5 text-rose-600 shrink-0"></i>
+              <span>Réservez dès maintenant votre escape game pour bénéficier de la promo de Noël de -50 %.</span>
+            </div>
 
             <div class="flex flex-col sm:flex-row gap-4">
               ${gameButtonHtml}
@@ -438,7 +447,7 @@
               <span>Une question sur ce parcours ?</span>
               <a href="tel:0667662038" class="font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1.5">
                 <i data-lucide="phone" class="w-4 h-4"></i>
-                Appeler le 06 67 66 20 38
+                Contacter le 06 67 66 20 38
               </a>
             </div>
           </div>
